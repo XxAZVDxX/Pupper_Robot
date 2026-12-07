@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged into the bundle's Info.plist on macOS and iOS.
+
+     CoreBluetooth refuses to start, and the OS kills the process on the first
+     scan, unless the app says why it wants the radio. The text here is what the
+     user sees in the permission prompt, so it names the reason rather than the
+     technology: the robot is configured over Bluetooth before it has a network
+     address. -->
+<plist version="1.0">
+<dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Pupper Link uses Bluetooth to find your Mini Pupper, read its pairing code and send it your Wi-Fi details.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Pupper Link uses Bluetooth to find your Mini Pupper, read its pairing code and send it your Wi-Fi details.</string>
+</dict>
+</plist>

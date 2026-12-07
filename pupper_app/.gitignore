@@ -1,0 +1,9 @@
+node_modules/
+dist/
+npm-debug.log*
+
+# Rust build output and Tauri's generated schema cache
+src-tauri/target/
+src-tauri/gen/schemas/
+
+.DS_Store

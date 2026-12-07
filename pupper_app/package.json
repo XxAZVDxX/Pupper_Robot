@@ -1,0 +1,23 @@
+{
+  "name": "pupper-link",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Pair a Mini Pupper over its OTA PIN and open the robot dashboard in-app",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "typescript": "^5",
+    "vite": "^6"
+  }
+}

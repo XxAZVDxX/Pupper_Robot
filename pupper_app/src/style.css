@@ -1,0 +1,454 @@
+:root {
+  --bg: #10131a;
+  --bg-soft: #171c26;
+  --card: #1d242f;
+  --line: #2c3543;
+  --text: #e8edf5;
+  --muted: #93a1b5;
+  --accent: #4fd1a5;
+  --accent-dark: #2f9b78;
+  --danger: #ff6b6b;
+  --warn: #f5c451;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 50% -10%, #1b2432 0%, var(--bg) 60%);
+  color: var(--text);
+  font: 15px/1.55 -apple-system, "SF Pro Text", "Segoe UI", "Noto Sans SC", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 20px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+  color: #08221a;
+  font-weight: 700;
+  font-size: 19px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+}
+
+.brand-sub {
+  margin: 1px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.pill-idle {
+  background: #263040;
+  color: var(--muted);
+}
+
+.pill-busy {
+  background: rgba(245, 196, 81, 0.16);
+  color: var(--warn);
+  border-color: rgba(245, 196, 81, 0.35);
+}
+
+.pill-ok {
+  background: rgba(79, 209, 165, 0.16);
+  color: var(--accent);
+  border-color: rgba(79, 209, 165, 0.35);
+}
+
+.pill-error {
+  background: rgba(255, 107, 107, 0.16);
+  color: var(--danger);
+  border-color: rgba(255, 107, 107, 0.35);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.hint {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hint.small {
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #10151d;
+  color: #b9c7db;
+  font: 12px/1.4 "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+code b {
+  color: var(--accent);
+}
+
+.pin-row {
+  display: flex;
+  gap: 10px;
+}
+
+#pin {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #10151d;
+  color: var(--text);
+  font: 600 26px/1 "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 9px;
+  text-align: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#pin::placeholder {
+  color: #33404f;
+  letter-spacing: 9px;
+}
+
+#pin:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 209, 165, 0.15);
+}
+
+input[type="text"]:not(#pin) {
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #10151d;
+  color: var(--text);
+  font: 13px/1.4 inherit;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent-dark);
+}
+
+button {
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--text);
+  font: 600 14px/1 inherit;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.18);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.primary {
+  background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+  border-color: transparent;
+  color: #06211a;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+button.linkish {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.advanced {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.advanced summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.steps {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.steps:empty {
+  display: none;
+}
+
+.step {
+  padding-left: 24px;
+  position: relative;
+  color: var(--muted);
+}
+
+.step::before {
+  content: "○";
+  position: absolute;
+  left: 4px;
+  color: var(--muted);
+}
+
+.step-running::before {
+  content: "◌";
+  color: var(--warn);
+}
+
+.step-done {
+  color: var(--text);
+}
+
+.step-done::before {
+  content: "✓";
+  color: var(--accent);
+}
+
+.step-fail {
+  color: var(--danger);
+}
+
+.step-fail::before {
+  content: "✕";
+  color: var(--danger);
+}
+
+.error {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.1);
+  color: #ffb4b4;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.manual {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.manual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 10px 0;
+}
+
+.manual-actions .primary {
+  flex: 1 1 150px;
+}
+
+.manual code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--fg);
+  font-size: 12px;
+}
+
+/* BLE provisioning sits between the PIN field and the manual fallback: it is
+   the recommended path on mobile, where the OS forbids joining a network from
+   inside an app, but it needs a radio so it stays hidden when unsupported. */
+.ble {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ble h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.ble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 10px 0;
+}
+
+.ble-actions .primary {
+  flex: 1 1 150px;
+}
+
+/* The select is only meaningful once a scan has produced candidates, so it is
+   revealed together with the send button rather than shown empty. */
+.ble select {
+  width: 100%;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 14px 0 18px;
+}
+
+.facts div {
+  min-width: 100px;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.actions .primary {
+  flex: 1 1 180px;
+}
+
+.history {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--bg-soft);
+}
+
+.history-meta {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.history-other {
+  cursor: pointer;
+}
+
+.history-other:hover {
+  background: #232c3a;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px 18px;
+  color: var(--muted);
+  font-size: 12px;
+}

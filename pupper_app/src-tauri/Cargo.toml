@@ -1,0 +1,39 @@
+[package]
+name = "pupper-link"
+version = "0.1.0"
+description = "Pair a Mini Pupper over its OTA PIN and open the robot dashboard in-app"
+edition = "2021"
+# blec (the cross platform BLE client behind the provisioning flow) needs 1.80.
+rust-version = "1.80"
+
+[lib]
+name = "pupper_link_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The robot AP only serves plain HTTP on 192.168.4.1, so no TLS stack is needed.
+ureq = { version = "2", default-features = false, features = ["json"] }
+# Cross platform BLE client: btleplug underneath on desktop and iOS, a Kotlin
+# backend on Android. One API for every target, so the provisioning flow lives
+# in a single module instead of one implementation per platform.
+blec = "0.20.0"
+uuid = "1.20.0"
+# Registers the Android gradle module blec needs (its Kotlin backend is not
+# reachable from Rust alone) and runs blec's init once the app is ready.
+# The JS commands it also exposes stay out of the capability set, so the
+# frontend keeps going through our own commands only.
+tauri-plugin-blec = "0.20.0"
+# Used directly by the provisioning flow for delays and for handing device
+# batches out of a scan. blec already depends on tokio, so this only picks the
+# two feature flags we actually call.
+tokio = { version = "1", features = ["sync", "time"] }
+
+[features]
+# This feature is used for production builds where `devUrl` points to the filesystem.
+custom-protocol = ["tauri/custom-protocol"]
